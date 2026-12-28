@@ -90,10 +90,18 @@ $("joinForm").onsubmit = async e => {
 };
 $("rename").onclick = async () => { $("name").value = me || ""; try { $("phone").value = await Store.myPhone(); } catch {} $("join").showModal(); };
 
+// Say what's actually wrong, so it can be fixed fast.
+function why(e) {
+  const c = String(e.code || "") + " " + String(e.message || e);
+  if (/restricted-operation|operation-not-allowed|configuration-not-found/.test(c)) return "Setup: Anonymous sign-in is off in Firebase.";
+  if (/permission.denied/i.test(c)) return "Setup: the database rules aren't published.";
+  if (/network|offline/i.test(c)) return "No connection. Check your wifi and refresh.";
+  return "Refresh, or order in person. (" + (e.code || e.message || "unknown error") + ")";
+}
 (async () => {
   drawMenu();
   if (!Store) return banner("Ordering couldn't load. Refresh, or order at the bar.");
-  try { await Store.start(); me = await Store.me(); } catch (e) { console.error(e); return banner("Can't reach the bar. Refresh, or order in person."); }
+  try { await Store.start(); me = await Store.me(); } catch (e) { console.error(e); return banner("Can't reach the bar. " + why(e)); }
   if (Store.demo) banner("Preview: orders stay on this device");
   else { let t; Store.onOnline(ok => { clearTimeout(t); if (ok) banner(""); else t = setTimeout(() => banner("You're offline. Orders won't go through yet."), 3000); }); }
   Store.onSettings(s => { settings = s; draw(); });
