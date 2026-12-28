@@ -10,13 +10,13 @@ const PARTY = {
 };
 
 const firebaseConfig = {
-  apiKey: "AIzaSyDyLdg4CiY0j8Yj2Geb2UyQvRHmOJ7-Y8E",
+  apiKey: "AIzaSyDyLdg4CiY0j8Yj2Geb2UyQvRHmoJ7-Y8E",
   authDomain: "garima-s-24th-birthday.firebaseapp.com",
   databaseURL: "https://garima-s-24th-birthday-default-rtdb.firebaseio.com",
   projectId: "garima-s-24th-birthday",
   storageBucket: "garima-s-24th-birthday.firebasestorage.app",
   messagingSenderId: "993503875378",
-  appId: "1:993503875378:web:35cf8f3224c05bd74c72b",
+  appId: "1:993503875378:web:35cf8f3224c05bd7dac72b",
 };
 
 // If you add or rename an id here, change the drink list in database.rules.json too.
