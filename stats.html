@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1a0b0e">
+<title>The morning after</title>
+
+<link rel="icon" href="img/wrath.webp">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="banner" role="status" hidden></div>
+<div class="fire top"></div>
+<style>
+section{border-top:1px solid var(--line);padding:34px 0}section h2{margin-bottom:18px}
+.aw{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px 28px}
+.aw article{display:grid;grid-template-columns:86px minmax(0,1fr);gap:16px;align-items:center}.aw img{width:86px;height:112px;object-fit:contain}
+.aw .sin{font-weight:700;color:var(--c)}.aw h3{font-size:27px;overflow-wrap:anywhere}
+.b{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:12px;align-items:center;padding:6px 0}
+.b .t{display:flex;align-items:center;gap:8px}.b i{display:block;height:18px;border-radius:0 4px 4px 0;background:var(--c,var(--red));width:calc((100% - 2.4em)*var(--w))}.b b{min-width:1.6em}
+.b span.n{overflow-wrap:anywhere;line-height:1.25}
+.b small{grid-column:2;color:var(--soft);font-size:14px;margin-top:-6px}
+.hrs{display:flex;gap:4px;height:190px;align-items:flex-end}.hrs div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-weight:700}
+.hrs i{width:100%;max-width:60px;background:var(--red);border-radius:4px 4px 0 0;height:calc(var(--w)*130px)}.hrs small{font-weight:400;color:var(--soft);font-size:13px;margin-top:6px;white-space:nowrap}
+#body .none a{display:inline-block}.none{text-align:center;padding:40px 0}
+</style>
+<main>
+<header><p class="who" id="who"></p><h1>The morning after</h1><p class="soft" id="sum"></p></header>
+<form id="lock" class="none">
+  <h2>Locked</h2>
+  <input type="password" id="pw" placeholder="Password" aria-label="Password" autocomplete="off" style="max-width:320px;margin:18px auto 6px;text-align:center;display:block">
+  <p class="oops" id="pwOops" role="alert"></p>
+  <button class="btn">Reveal the sins</button>
+</form>
+<div id="body"></div>
+</main>
+<div class="fire foot"></div>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+<script src="config.js"></script>
+<script src="store.js"></script>
+<script src="stats-core.js"></script>
+<script src="stats.js"></script>
+</body></html>

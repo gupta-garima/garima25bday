@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1a0b0e">
+<title>Ready at the bar</title>
+
+<link rel="icon" href="img/wrath.webp">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="banner" role="status" hidden></div>
+<div class="fire top"></div>
+<style>
+html,body{height:100%}body{display:flex;flex-direction:column}.fire{flex:none;width:100%}
+main{flex:1;max-width:none;width:100%;margin:0;padding:1vh 4vw 12px;display:flex;flex-direction:column}
+h1{text-align:center;font-size:clamp(26px,4vw,64px)}
+#ready{flex:1;display:flex;flex-direction:column;justify-content:center;gap:1.5vh;padding:2vh 0}
+#ready article{display:flex;align-items:center;justify-content:center;gap:3vw}
+#ready img{height:var(--h);width:var(--h);object-fit:contain}
+#ready strong{display:block;font:400 var(--f)/1 "DM Serif",serif;overflow-wrap:anywhere}
+#ready span{font-size:max(18px,calc(var(--f)*.34));color:var(--c)}
+#none{text-align:center;font:400 clamp(28px,5vw,80px)/1.1 "DM Serif",serif;color:var(--soft)}
+#making{text-align:center;font-size:clamp(17px,2vw,30px);color:var(--soft);min-height:1.5em}
+</style>
+<main>
+<h1>Ready at the bar</h1>
+<div id="ready"></div>
+<p id="making"></p>
+</main>
+<div class="fire"></div>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+<script src="config.js"></script>
+<script src="store.js"></script>
+<script src="screen.js"></script>
+</body></html>

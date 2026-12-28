@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1a0b0e">
+<title>Bartender</title>
+
+<link rel="icon" href="img/wrath.webp">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="banner" role="status" hidden></div>
+<div class="fire top"></div>
+<style>
+main{max-width:980px;padding-top:20px}
+.bar{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:18px}
+.need{display:flex;flex-wrap:wrap;gap:8px 22px;margin:0 0 18px;padding:0;list-style:none;font-size:18px}
+.need b{font-size:26px;font-family:"DM Serif";font-weight:400;margin-right:6px}
+.card{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:18px;align-items:center;background:var(--up);border-radius:12px;padding:16px;margin-bottom:12px}
+.card img{width:84px;height:104px;object-fit:contain}.card .for{font-size:19px;font-weight:700}
+.card .row{flex-direction:column;align-items:stretch}.card a.btn{justify-content:center;color:#fff;text-decoration:none}.card.up{background:#3d2a08}
+@media(max-width:640px){.card{grid-template-columns:64px minmax(0,1fr)}.card img{width:64px}.card .row{grid-column:1/-1;flex-direction:row}.card .row .btn{flex:1 1 auto;padding:10px 12px;white-space:nowrap}}
+section{border-top:1px solid var(--line);padding:28px 0}section h2{margin-bottom:14px}
+.tog{display:flex;flex-wrap:wrap;gap:10px}.tog .btn.on{background:var(--hot);color:#2a0d00;box-shadow:none}
+#login{max-width:360px;margin:30px auto;text-align:center}#login input{margin:18px 0 6px;text-align:center}
+</style>
+<main>
+<form id="login" hidden>
+  <h2>Bartender</h2>
+  <input type="password" id="pw" placeholder="Password" aria-label="Password" autocomplete="current-password">
+  <p class="oops" id="pwOops" role="alert"></p>
+  <button class="btn">Open the bar</button>
+</form>
+<div id="app" hidden>
+  <div class="bar"><h2 id="count"></h2><div class="row"><a class="btn quiet" href="screen.html" target="_blank" style="color:#fff;text-decoration:none">Ready screen</a><button class="btn quiet" id="closed"></button></div></div>
+  <ul class="need" id="need"></ul>
+  <div id="orders"></div>
+  <section><h2>Out of something?</h2><p class="soft" style="margin-bottom:12px">Tap a drink to mark it sold out. Tap again to bring it back.</p><div class="tog" id="sold"></div></section>
+  <section><h2>Texting</h2><p class="soft" id="autoSay" style="margin-bottom:12px"></p>
+    <form id="keyForm" class="row" style="margin-bottom:14px"><input id="key" type="password" placeholder="Textbelt key" aria-label="Textbelt key" autocomplete="off" style="max-width:300px"><button class="btn">Save key</button></form>
+    <p id="left" class="soft"></p>
+    <form id="testForm" class="row"><input id="testPhone" type="tel" placeholder="Your number" aria-label="Your number" style="max-width:220px"><button class="btn quiet">Send a test</button></form><p class="oops" id="testOops" role="status"></p>
+    <button class="btn quiet" id="dropKey" hidden>Remove key from this device</button></section>
+  <section><h2>After the party</h2><p class="soft" style="margin-bottom:14px">Clears everyone's number off this site. Orders and stats stay.</p>
+    <div class="row"><button class="btn quiet" id="forget">Delete phone numbers</button></div></section>
+  <section><h2>Before the party</h2><p class="soft" style="margin-bottom:14px">Clear out your test orders. This deletes every name, order and stat for good.</p>
+    <div class="row"><button class="btn quiet" id="wipe">Delete everything</button><button class="btn quiet" id="logout">Log out</button></div></section>
+</div>
+</main>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+<script src="config.js"></script>
+<script src="store.js"></script>
+<script src="bartender.js"></script>
+</body></html>

@@ -1,0 +1,52 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "party2026": {
+      ".write": "auth != null && auth.token.email === 'bartender@garima25.party'",
+      "names": {
+        "$key": {
+          ".read": "auth != null",
+          ".write": "auth != null && ((!data.exists() && newData.val() === auth.uid) || data.val() === auth.uid)",
+          ".validate": "newData.isString()"
+        }
+      },
+      "guests": {
+        "$uid": {
+          ".read": "auth != null && auth.uid === $uid",
+          ".write": "auth != null && auth.uid === $uid && newData.exists() && newData.parent().parent().child('names').child(newData.child('name').val().toLowerCase()).val() === auth.uid",
+          ".validate": "newData.hasChildren(['name'])",
+          "name": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 24" },
+          "$other": { ".validate": false }
+        }
+      },
+      "phones": {
+        ".read": "auth != null && auth.token.email === 'bartender@garima25.party'",
+        "$uid": {
+          ".read": "auth != null && auth.uid === $uid",
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.isString() && newData.val().matches(/^\\+[0-9]{8,15}$/)"
+        }
+      },
+      "open": {
+        ".read": "auth != null",
+        "$uid": {
+          ".write": "auth != null && auth.uid === $uid && ((!data.exists() && newData.child('status').val() === 'pending' && newData.child('at').val() === now && !newData.hasChild('readyAt') && newData.child('name').val() === root.child('party2026').child('guests').child(auth.uid).child('name').val() && root.child('party2026').child('settings').child('closed').val() !== true && root.child('party2026').child('settings').child('soldOut').child(newData.child('drink').val()).val() !== true) || (data.child('status').val() === 'pending' && !newData.exists()))",
+          ".validate": "newData.hasChildren(['name', 'drink', 'status', 'at'])",
+          "name": { ".validate": "newData.isString()" },
+          "drink": { ".validate": "newData.isString() && newData.val().matches(/^(lust|envy|greed|wrath|gluttony|sloth|pride)$/)" },
+          "status": { ".validate": "newData.val() === 'pending' || newData.val() === 'ready'" },
+          "at": { ".validate": "newData.isNumber()" },
+          "readyAt": { ".validate": "newData.isNumber()" },
+          "$other": { ".validate": false }
+        }
+      },
+      "history": {
+        ".read": "auth != null && auth.token.email === 'stats@garima25.party'"
+      },
+      "settings": {
+        ".read": "auth != null"
+      }
+    }
+  }
+}

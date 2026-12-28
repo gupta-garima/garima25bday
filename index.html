@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1a0b0e">
+<title>Seven Deadly Sins</title>
+<meta name="claude:search" content="A drink-ordering page for a seven deadly sins themed birthday party. Guests enter a name, order one of seven cocktails or spin a wheel, and watch the line. Dark page with flames and illustrated devil-horned drinks. Open bar menu, cocktail queue.">
+<meta property="og:title" content="Seven Deadly Sins: the open bar">
+<meta property="og:description" content="Seven sins. Seven temptations. Pick your poison.">
+<meta property="og:image" content="https://gupta-garima.github.io/garima25bday/img/share.jpg">
+<link rel="icon" href="img/wrath.webp">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="banner" role="status" hidden></div>
+<div class="fire top"></div>
+<style>
+.drink{display:grid;grid-template-columns:minmax(0,38%) minmax(0,1fr);gap:20px;align-items:center;padding:26px 0;border-top:1px solid var(--line)}
+.drink img{width:100%;height:clamp(170px,42vw,250px);object-fit:contain}
+.drink:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,38%)}.drink:nth-child(even) img{order:2}
+.drink .sin{font-weight:700;color:var(--c)}
+.drink .type{font-size:18px;margin-top:4px}.drink .mix{color:var(--soft);margin:4px 0 14px;font-size:15px}
+.drink.out img{filter:grayscale(1);opacity:.4}
+.spin{border-top:1px solid var(--line);padding:40px 0;text-align:center;overflow:clip}
+.wheel{position:relative;width:min(340px,84vw);margin:26px auto}
+.wheel svg{display:block;width:100%;transition:transform 4.2s cubic-bezier(.12,.7,.1,1)}
+.wheel::before{content:"";position:absolute;z-index:1;top:-12px;left:50%;margin-left:-14px;border:14px solid transparent;border-top:26px solid #fff;border-bottom:0}
+.line{border-top:1px solid var(--line);padding:40px 0}
+.line ol{list-style:none;margin:16px 0 0;padding:0}
+.line li{display:flex;gap:12px;align-items:center;padding:9px 0}
+.line li img{width:36px;height:44px;object-fit:contain}
+.line li span:last-child{margin-left:auto;color:var(--soft)}.line li.mine{font-weight:700}.line li.up span:last-child{color:var(--hot);font-weight:700}
+#mine{position:fixed;z-index:4;inset:auto 0 0;background:var(--up);border-top:2px solid var(--red);padding:12px 20px calc(12px + env(safe-area-inset-bottom))}
+#mine>div{max-width:720px;margin:auto;display:flex;gap:14px;align-items:center}
+#mine img{width:44px;height:58px;object-fit:contain}#mine strong{display:block;font-size:17px}#mine .txt{flex:1;line-height:1.35}
+#mine.up{background:var(--hot);color:#2a0d00;border-color:#fff}#mine.up .soft{color:#5a2a00}
+.links{text-align:center;padding-top:10px}.links button{background:none;border:0;font:inherit;color:var(--hot);text-decoration:underline;cursor:pointer;min-height:44px}
+</style>
+<main>
+<header>
+  <p class="who" id="who"></p>
+  <h1>Seven Deadly Sins</h1>
+  <p class="soft">Seven sins. Seven temptations. Pick your poison.</p>
+</header>
+<section id="menu" aria-label="Drinks"></section>
+<section class="spin">
+  <h2>Can't choose? Let hell decide.</h2>
+  <div class="wheel" id="wheel"></div>
+  <button class="btn" id="spin">Spin for your sin</button>
+</section>
+<section class="line">
+  <h2>The line <img src="img/eyes.webp" alt="" style="height:30px;vertical-align:-4px;margin-left:6px"></h2>
+  <ol id="queue"></ol>
+</section>
+<p class="links"><button id="rename">Change my name or number</button></p>
+</main>
+<div class="fire foot"></div>
+<div id="mine" role="status" hidden></div>
+<dialog id="join">
+  <form id="joinForm">
+    <h2>Who's sinning?</h2>
+    <p>Your name goes on your drinks, so the bar can find you.</p>
+    <input id="name" maxlength="24" autocomplete="given-name" placeholder="Your name" aria-label="Your name" required>
+    <input id="phone" type="tel" maxlength="24" autocomplete="tel" placeholder="Cell number" aria-label="Cell number" style="margin-top:12px">
+    <p style="font-size:15px">The bar texts you when your drink's ready. Other guests can't see your number, and it's only used for your drinks.</p>
+    <p class="oops" id="nameOops" role="alert"></p>
+    <div class="row" style="margin-top:6px"><button class="btn">Enter the party</button></div>
+  </form>
+</dialog>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+<script src="config.js"></script>
+<script src="store.js"></script>
+<script src="guest.js"></script>
+</body></html>

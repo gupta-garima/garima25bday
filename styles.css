@@ -1,0 +1,42 @@
+@font-face{font-family:Cinzel;src:url(fonts/cinzel.woff2);font-weight:700;font-display:swap}
+@font-face{font-family:"DM Serif";src:url(fonts/dm-serif.woff2);font-display:swap}
+@font-face{font-family:"DM Sans";src:url(fonts/dm-sans-400.woff2);font-weight:400;font-display:swap}
+@font-face{font-family:"DM Sans";src:url(fonts/dm-sans-700.woff2);font-weight:700;font-display:swap}
+:root{color-scheme:dark;--bg:#1a0b0e;--up:#2a1318;--line:#54303a;--ink:#fff;--soft:#d9c4c8;--red:#e3261d;--hot:#ffc035}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+main{max-width:760px;margin:auto;padding:0 20px 150px}
+h1,h2,h3,p{margin:0}
+h1{font:700 clamp(33px,9.6vw,68px)/1.05 Cinzel,Georgia,serif;text-wrap:balance}
+h2{font:400 32px/1.1 "DM Serif",Georgia,serif}
+h3{font:400 clamp(25px,6.8vw,34px)/1.1 "DM Serif",Georgia,serif}
+.soft{color:var(--soft)}
+a{color:var(--hot)}
+.btn{font:700 16px/1.2 "DM Sans",sans-serif;min-height:46px;padding:10px 22px;border:0;border-radius:8px;background:var(--red);color:#fff;cursor:pointer}
+a.btn{display:inline-flex;align-items:center}
+.btn:hover{background:#f43b31}.btn:active{transform:translateY(1px)}
+.btn:disabled{background:var(--up);color:#a98e94;cursor:default;transform:none}
+.btn.quiet{background:none;box-shadow:inset 0 0 0 1.5px #8a5a66}.btn.quiet:hover{background:var(--up)}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+input{font:16px "DM Sans",sans-serif;width:100%;min-height:50px;padding:10px 14px;border-radius:8px;border:1.5px solid #8a5a66;background:var(--bg);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+/* flames */
+.fire{height:clamp(58px,12vw,104px);position:relative;overflow:hidden;pointer-events:none}
+.fire::before,.fire::after{content:"";position:absolute;inset:0 -300px;background:url(img/flame-back.svg) repeat-x bottom/auto 100%;transform-origin:bottom;animation:lick 3.1s ease-in-out infinite alternate}
+.fire::after{background-image:url(img/flame-front.svg);animation:lick 1.9s ease-in-out infinite alternate-reverse}
+.fire.top{transform:scaleY(-1)}
+@keyframes lick{from{transform:translateX(-10px) scaleY(.9)}to{transform:translateX(14px) scaleY(1.06)}}
+.foot{margin-top:calc(-1*clamp(58px,12vw,104px))}
+header{text-align:center;padding:22px 0 30px}
+header .who{font:400 24px "DM Serif",serif;color:var(--hot);margin-bottom:6px}
+header .soft{margin-top:12px;text-wrap:balance}
+#banner{position:sticky;top:0;z-index:5;background:var(--hot);color:#2a0d00;text-align:center;padding:10px 16px;font-weight:700}
+dialog{border:1.5px solid var(--red);border-radius:14px;background:var(--bg);color:#fff;padding:26px;width:min(400px,calc(100vw - 32px));text-align:center}
+dialog::backdrop{background:#0b0304d9}
+dialog img{height:170px;margin-bottom:12px}
+dialog p{margin-top:8px;color:var(--soft)}
+dialog .row{margin-top:20px;flex-direction:column;align-items:stretch}
+dialog input{margin-top:18px;text-align:center}
+.oops{color:var(--hot)!important;min-height:24px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
