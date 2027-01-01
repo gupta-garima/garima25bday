@@ -2,6 +2,7 @@
 const PARTY = {
   host: "Garima",
   title: "Garima's 25th",
+  note: "Mocktails offered for select few only. Please see bar staff for more information.",
   key: "party2026",                      // where this party lives in the database
   barEmail: "bartender@garima25.party",  // the bartender login (not a real inbox)
   statsEmail: "stats@garima25.party",    // the stats login (not a real inbox); password is set in Firebase, never here
@@ -21,12 +22,15 @@ const firebaseConfig = {
 
 // If you add or rename an id here, change the drink list in database.rules.json too.
 const DRINKS = [
-  { id: "lust",     sin: "Lust",     name: "Forbidden Kiss",     type: "Cosmopolitan",                color: "#ff8fb3", mix: "Vodka, Triple sec, Cranberry juice, Lime juice" },
-  { id: "envy",     sin: "Envy",     name: "Green-Eyed Monster", type: "Midori Sour",                 color: "#a3e07f", mix: "Midori, Lemon juice, Lime juice, Sprite" },
-  { id: "greed",    sin: "Greed",    name: "Gold Digger",        type: "Whiskey Sour",                color: "#f2c868", mix: "Bourbon, Lemon juice, Simple syrup" },
-  { id: "wrath",    sin: "Wrath",    name: "Gates of Hell",      type: "Fireball Apple Cider Cocktail", color: "#ff9a5c", mix: "Fireball, Apple cider, Ginger beer, Grenadine" },
-  { id: "gluttony", sin: "Gluttony", name: "Guilty Pleasure",    type: "Espresso Martini",            color: "#e0bd97", mix: "Vodka, Kahlúa, Espresso, Baileys" },
-  { id: "sloth",    sin: "Sloth",    name: "Good Night",         type: "AMF",                         color: "#86c5ff", mix: "Vodka, Gin, White rum, Tequila, Blue curaçao, Sweet and Sour mix, Sprite" },
-  { id: "pride",    sin: "Pride",    name: "Loud & Proud",       type: "Vodka Cranberry",             color: "#ff8078", mix: "Vodka, Cranberry juice, Lime" },
+  { id: "lust",     sin: "Lust",     name: "Forbidden Kiss",     type: "Cosmopolitan",                color: "#ff8fb3", mix: "Vodka, Triple Sec, Cranberry Juice, Lemon Juice" },
+  { id: "envy",     sin: "Envy",     name: "Green-Eyed Monster", type: "Midori Sour",                 color: "#a3e07f", mix: "Midori, Vodka, Triple Sec, Lemon Juice" },
+  { id: "greed",    sin: "Greed",    name: "Gold Digger",        type: "Whiskey Sour",                color: "#f2c868", mix: "Whiskey, Lemon Juice, Simple Syrup" },
+  { id: "wrath",    sin: "Wrath",    name: "Gates of Hell",      type: "Fireball Apple Cider Cocktail", color: "#ff9a5c", mix: "Fireball, Vodka, Apple Cider, Ginger Beer" },
+  { id: "gluttony", sin: "Gluttony", name: "Guilty Pleasure",    type: "Espresso Martini",            color: "#e0bd97", mix: "Vodka, Kahlúa, Espresso, Simple Syrup" },
+  { id: "sloth",    sin: "Sloth",    name: "Good Night",         type: "AMF",                         color: "#86c5ff", mix: "Vodka, Gin, Rum, Tequila, Blue Curaçao, Lemon Juice, Simple Syrup, Sprite" },
+  { id: "pride",    sin: "Pride",    name: "Loud & Proud",       type: "Vodka Cranberry",             color: "#ff8078", mix: "Vodka, Cranberry Juice" },
 ];
+// The small print under the menu.
+document.addEventListener("DOMContentLoaded", () => { const m = document.getElementById("menu");
+  if (m && PARTY.note) m.insertAdjacentElement("afterend", Object.assign(document.createElement("p"), { className: "soft", textContent: PARTY.note, style: "text-align:center;padding:6px 0 30px" })); });
 const drinkById = id => DRINKS.find(d => d.id === id) || { id, sin: "?", name: String(id), type: "", mix: "", color: "#fff" };
